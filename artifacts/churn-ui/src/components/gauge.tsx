@@ -8,7 +8,7 @@ interface GaugeProps {
   label?: string;
 }
 
-export function Gauge({ value, size = 200, strokeWidth = 16, color = "#00E5FF", label = "Probability" }: GaugeProps) {
+export function Gauge({ value, size = 200, strokeWidth = 16, color = "#00E5FF", label = "Вероятность" }: GaugeProps) {
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
   // Arc spans 270 degrees (75% of circle)

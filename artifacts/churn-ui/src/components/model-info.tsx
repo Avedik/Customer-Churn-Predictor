@@ -12,7 +12,7 @@ export function ModelInfoPanel() {
         <CardContent className="p-8 flex justify-center items-center h-48">
           <div className="flex flex-col items-center gap-3 text-muted-foreground">
             <Cpu className="w-8 h-8 animate-bounce" />
-            <span className="text-sm font-medium">Loading model telemetry...</span>
+            <span className="text-sm font-medium">Загрузка данных о модели...</span>
           </div>
         </CardContent>
       </Card>

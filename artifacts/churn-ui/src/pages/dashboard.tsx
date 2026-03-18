@@ -87,7 +87,7 @@ export default function Dashboard() {
             </div>
             <div>
               <h1 className="text-xl font-display font-bold text-foreground leading-tight">ChurnAI</h1>
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">E-commerce Predictor</p>
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-widest">Прогноз оттока клиентов</p>
             </div>
           </div>
           
@@ -97,7 +97,7 @@ export default function Dashboard() {
                 isModelReady ? 'bg-success/10 text-success border-success/20' : 'bg-warning/10 text-warning border-warning/20'
               }`}>
                 <div className={`w-2 h-2 rounded-full ${isModelReady ? 'bg-success animate-pulse' : 'bg-warning'}`} />
-                {isModelReady ? 'Model Online' : 'Model Offline'}
+                {isModelReady ? 'Модель активна' : 'Модель недоступна'}
               </div>
             )}
           </div>
@@ -109,8 +109,8 @@ export default function Dashboard() {
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8 p-4 rounded-xl bg-destructive/10 border border-destructive/20 flex items-start gap-3 text-destructive">
             <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-semibold">Prediction Model Unavailable</h3>
-              <p className="text-sm mt-1 opacity-90">The CatBoost model is not currently loaded in the backend. Please ensure the Python training pipeline has completed successfully.</p>
+              <h3 className="font-semibold">Модель прогнозирования недоступна</h3>
+              <p className="text-sm mt-1 opacity-90">Модель CatBoost не загружена. Убедитесь, что пайплайн обучения завершился успешно.</p>
             </div>
           </motion.div>
         )}
@@ -125,14 +125,14 @@ export default function Dashboard() {
                     <div className="p-2 rounded-lg bg-white/5">
                       <User className="w-5 h-5 text-primary" />
                     </div>
-                    <CardTitle>Customer Profile</CardTitle>
+                    <CardTitle>Профиль клиента</CardTitle>
                   </div>
                   <div className="flex gap-2">
                     <Button type="button" variant="outline" size="sm" onClick={() => fillExample("low")} className="text-xs hidden sm:flex">
-                      <Wand2 className="w-3 h-3 mr-2" /> Loyal Example
+                      <Wand2 className="w-3 h-3 mr-2" /> Лояльный клиент
                     </Button>
                     <Button type="button" variant="outline" size="sm" onClick={() => fillExample("high")} className="text-xs">
-                      <Wand2 className="w-3 h-3 mr-2" /> Churn Example
+                      <Wand2 className="w-3 h-3 mr-2" /> Уходящий клиент
                     </Button>
                   </div>
                 </CardHeader>
@@ -141,37 +141,37 @@ export default function Dashboard() {
                   {/* Section 1: Demographics */}
                   <div>
                     <h3 className="text-sm font-semibold text-primary uppercase tracking-widest mb-4 flex items-center gap-2">
-                      <span className="w-6 h-[1px] bg-primary/50"></span> Demographics
+                      <span className="w-6 h-[1px] bg-primary/50"></span> Демография
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                       <div className="space-y-2">
-                        <Label>Age</Label>
+                        <Label>Возраст</Label>
                         <Input type="number" name="age" min={18} max={100} required value={formData.age} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Gender</Label>
+                        <Label>Пол</Label>
                         <Select name="gender" value={formData.gender} onChange={handleInputChange}>
-                          <option value="female">Female</option>
-                          <option value="male">Male</option>
-                          <option value="other">Other</option>
+                          <option value="female">Женский</option>
+                          <option value="male">Мужской</option>
+                          <option value="other">Другой</option>
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Region</Label>
+                        <Label>Регион</Label>
                         <Select name="region" value={formData.region} onChange={handleInputChange}>
-                          <option value="moscow">Moscow</option>
-                          <option value="spb">St. Petersburg</option>
-                          <option value="novosibirsk">Novosibirsk</option>
-                          <option value="ekaterinburg">Ekaterinburg</option>
-                          <option value="other">Other</option>
+                          <option value="moscow">Москва</option>
+                          <option value="spb">Санкт-Петербург</option>
+                          <option value="novosibirsk">Новосибирск</option>
+                          <option value="ekaterinburg">Екатеринбург</option>
+                          <option value="other">Другой</option>
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Subscription</Label>
+                        <Label>Подписка</Label>
                         <Select name="subscription_tier" value={formData.subscription_tier} onChange={handleInputChange}>
-                          <option value="free">Free</option>
-                          <option value="standard">Standard</option>
-                          <option value="premium">Premium</option>
+                          <option value="free">Бесплатная</option>
+                          <option value="standard">Стандартная</option>
+                          <option value="premium">Премиум</option>
                         </Select>
                       </div>
                     </div>
@@ -180,35 +180,35 @@ export default function Dashboard() {
                   {/* Section 2: Behavior */}
                   <div>
                     <h3 className="text-sm font-semibold text-accent uppercase tracking-widest mb-4 flex items-center gap-2">
-                      <span className="w-6 h-[1px] bg-accent/50"></span> Behavior Preferences
+                      <span className="w-6 h-[1px] bg-accent/50"></span> Поведение и предпочтения
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="space-y-2">
-                        <Label>Preferred Category</Label>
+                        <Label>Любимая категория</Label>
                         <Select name="preferred_category" value={formData.preferred_category} onChange={handleInputChange}>
-                          <option value="electronics">Electronics</option>
-                          <option value="clothing">Clothing</option>
-                          <option value="food">Food</option>
-                          <option value="home">Home</option>
-                          <option value="sports">Sports</option>
-                          <option value="beauty">Beauty</option>
+                          <option value="electronics">Электроника</option>
+                          <option value="clothing">Одежда</option>
+                          <option value="food">Продукты</option>
+                          <option value="home">Дом</option>
+                          <option value="sports">Спорт</option>
+                          <option value="beauty">Красота</option>
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Device Type</Label>
+                        <Label>Тип устройства</Label>
                         <Select name="device_type" value={formData.device_type} onChange={handleInputChange}>
-                          <option value="mobile">Mobile</option>
-                          <option value="desktop">Desktop</option>
-                          <option value="tablet">Tablet</option>
+                          <option value="mobile">Мобильный</option>
+                          <option value="desktop">Компьютер</option>
+                          <option value="tablet">Планшет</option>
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Payment Method</Label>
+                        <Label>Способ оплаты</Label>
                         <Select name="payment_method" value={formData.payment_method} onChange={handleInputChange}>
-                          <option value="card">Credit Card</option>
-                          <option value="sbp">SBP / Fast Pay</option>
-                          <option value="wallet">Digital Wallet</option>
-                          <option value="cash_on_delivery">Cash on Delivery</option>
+                          <option value="card">Банковская карта</option>
+                          <option value="sbp">СБП</option>
+                          <option value="wallet">Электронный кошелёк</option>
+                          <option value="cash_on_delivery">Наличные при доставке</option>
                         </Select>
                       </div>
                     </div>
@@ -217,51 +217,51 @@ export default function Dashboard() {
                   {/* Section 3: Engagement Metrics */}
                   <div>
                     <h3 className="text-sm font-semibold text-emerald-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                      <span className="w-6 h-[1px] bg-emerald-400/50"></span> Engagement & History
+                      <span className="w-6 h-[1px] bg-emerald-400/50"></span> Активность и история
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div className="space-y-2">
-                        <Label>Days Registered</Label>
+                        <Label>Дней с регистрации</Label>
                         <Input type="number" name="days_since_registration" min={1} required value={formData.days_since_registration} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Total Orders</Label>
+                        <Label>Всего заказов</Label>
                         <Input type="number" name="total_orders" min={0} required value={formData.total_orders} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Total Spent (RUB)</Label>
+                        <Label>Потрачено (руб)</Label>
                         <Input type="number" name="total_spent" min={0} required value={formData.total_spent} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Avg Order Value</Label>
+                        <Label>Средний чек</Label>
                         <Input type="number" name="avg_order_value" min={0} required value={formData.avg_order_value} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Days Since Last Order</Label>
+                        <Label>Дней с последнего заказа</Label>
                         <Input type="number" name="last_order_days_ago" min={1} required value={formData.last_order_days_ago} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Categories Bought</Label>
+                        <Label>Категорий куплено</Label>
                         <Input type="number" name="num_categories_bought" min={1} max={6} required value={formData.num_categories_bought} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Returns Count</Label>
+                        <Label>Возвраты</Label>
                         <Input type="number" name="num_returns" min={0} required value={formData.num_returns} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Support Tickets</Label>
+                        <Label>Обращения в поддержку</Label>
                         <Input type="number" name="support_tickets" min={0} required value={formData.support_tickets} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Discount Usage (0-1)</Label>
+                        <Label>Использование скидок (0–1)</Label>
                         <Input type="number" name="discount_usage_rate" min={0} max={1} step={0.01} required value={formData.discount_usage_rate} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Sessions (30 days)</Label>
+                        <Label>Сессий за 30 дней</Label>
                         <Input type="number" name="session_count_30d" min={0} required value={formData.session_count_30d} onChange={handleInputChange} />
                       </div>
                       <div className="space-y-2">
-                        <Label>Page Views (30 days)</Label>
+                        <Label>Просмотров за 30 дней</Label>
                         <Input type="number" name="page_views_30d" min={0} required value={formData.page_views_30d} onChange={handleInputChange} />
                       </div>
                     </div>
@@ -273,7 +273,7 @@ export default function Dashboard() {
               <div className="mt-6 flex justify-end">
                 <Button type="submit" size="lg" className="w-full sm:w-auto" isLoading={predictMutation.isPending} disabled={!isModelReady}>
                   <Play className="w-5 h-5 mr-2 fill-current" />
-                  Run Prediction Model
+                  Запустить прогноз
                 </Button>
               </div>
             </form>
@@ -306,7 +306,7 @@ export default function Dashboard() {
                           }, transparent 70%)`
                         }} />
 
-                        <h3 className="text-xl font-display font-bold text-foreground mb-8">Churn Analysis</h3>
+                        <h3 className="text-xl font-display font-bold text-foreground mb-8">Анализ оттока</h3>
                         
                         <Gauge 
                           value={prediction.churn_probability * 100} 
@@ -326,19 +326,19 @@ export default function Dashboard() {
                             {prediction.risk_level === 'high' && <AlertOctagon className="w-5 h-5" />}
                             {prediction.risk_level === 'medium' && <AlertTriangle className="w-5 h-5" />}
                             {prediction.risk_level === 'low' && <CheckCircle2 className="w-5 h-5" />}
-                            {prediction.risk_level} Risk Profile
+                            {{high: 'Высокий риск', medium: 'Средний риск', low: 'Низкий риск'}[prediction.risk_level] ?? prediction.risk_level}
                           </div>
 
                           <div className="bg-secondary/50 rounded-xl p-4 text-sm text-left text-muted-foreground border border-white/5">
-                            <p className="mb-2"><strong>Recommendation:</strong></p>
+                            <p className="mb-2"><strong>Рекомендация:</strong></p>
                             {prediction.risk_level === 'high' && (
-                              <p className="text-destructive/90">Immediate intervention required. Offer personalized discounts and proactive customer support outreach.</p>
+                              <p className="text-destructive/90">Требуется немедленное вмешательство. Предложите персональную скидку и свяжитесь с клиентом через поддержку.</p>
                             )}
                             {prediction.risk_level === 'medium' && (
-                              <p className="text-warning/90">Monitor closely. Add to standard retention email campaigns highlighting premium features.</p>
+                              <p className="text-warning/90">Наблюдайте за клиентом. Подключите к стандартным retention-кампаниям и напомните о преимуществах подписки.</p>
                             )}
                             {prediction.risk_level === 'low' && (
-                              <p className="text-success/90">Customer is stable. Focus on upsell and cross-sell opportunities rather than retention.</p>
+                              <p className="text-success/90">Клиент лоялен. Сосредоточьтесь на допродажах и расширении корзины вместо удержания.</p>
                             )}
                           </div>
                         </div>
@@ -357,9 +357,9 @@ export default function Dashboard() {
                         <div className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center mb-6">
                           <CreditCard className="w-8 h-8 text-muted-foreground opacity-50" />
                         </div>
-                        <h3 className="text-xl font-display font-semibold text-foreground mb-2">Awaiting Data</h3>
+                        <h3 className="text-xl font-display font-semibold text-foreground mb-2">Ожидание данных</h3>
                         <p className="text-sm text-muted-foreground max-w-[250px]">
-                          Fill in the customer profile and run the model to generate a churn prediction.
+                          Заполните профиль клиента и запустите модель, чтобы получить прогноз оттока.
                         </p>
                       </CardContent>
                     </Card>
