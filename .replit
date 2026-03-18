@@ -17,6 +17,43 @@ env = { "CI" = "true" }
 [workflows]
 runButton = "Project"
 
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "FastAPI — Churn Prediction API"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Streamlit — Churn UI"
+
+[[workflows.workflow]]
+name = "FastAPI — Churn Prediction API"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd churn_prediction && PORT=8000 python run_api.py"
+waitForPort = 8000
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow]]
+name = "Streamlit — Churn UI"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd churn_prediction && PORT=9000 STREAMLIT_PORT=9000 python run_streamlit.py"
+waitForPort = 9000
+
 [agent]
 stack = "PNPM_WORKSPACE"
 expertMode = true

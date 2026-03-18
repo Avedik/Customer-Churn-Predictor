@@ -2,7 +2,45 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+pnpm workspace monorepo using TypeScript + Python ML project for E-commerce churn prediction.
+
+---
+
+## Python ML Project: Churn Prediction
+
+Located in `churn_prediction/`. Full ML pipeline for predicting E-commerce customer churn.
+
+### Stack
+- **Model**: CatBoost + Optuna hyperparameter tuning
+- **API**: FastAPI + Uvicorn (port 8000)
+- **UI**: Streamlit (port 9000)
+- **Data**: Pandas, Scikit-learn
+- **Visualization**: Matplotlib, Seaborn, SHAP
+
+### Services
+- **FastAPI** — `python churn_prediction/run_api.py` → `http://localhost:8000`
+  - `GET /health` — health check
+  - `POST /predict` — single prediction
+  - `POST /predict/batch` — batch prediction
+  - `GET /docs` — Swagger UI
+- **Streamlit UI** — `python churn_prediction/run_streamlit.py` → `http://localhost:9000`
+
+### Running the pipeline
+```bash
+python churn_prediction/pipeline.py [n_optuna_trials]
+```
+
+### Key files
+- `churn_prediction/configs/config.py` — all settings
+- `churn_prediction/src/data/generate_data.py` — synthetic data
+- `churn_prediction/src/data/preprocess.py` — preprocessing + feature engineering
+- `churn_prediction/src/data/eda.py` — EDA analysis
+- `churn_prediction/src/training/train.py` — CatBoost + Optuna training
+- `churn_prediction/src/training/evaluate.py` — metrics + SHAP
+- `churn_prediction/src/api/app.py` — FastAPI app
+- `churn_prediction/src/ui/streamlit_app.py` — Streamlit UI
+
+---
 
 ## Stack
 
