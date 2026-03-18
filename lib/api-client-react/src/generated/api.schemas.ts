@@ -7,4 +7,144 @@
  */
 export interface HealthStatus {
   status: string;
+  model_loaded?: boolean;
+  message?: string;
+}
+
+export interface ModelInfo {
+  model_type: string;
+  model_path?: string;
+  features_count: number;
+  numerical_features?: string[];
+  categorical_features?: string[];
+  status: string;
+}
+
+export type CustomerFeaturesGender =
+  (typeof CustomerFeaturesGender)[keyof typeof CustomerFeaturesGender];
+
+export const CustomerFeaturesGender = {
+  male: "male",
+  female: "female",
+  other: "other",
+} as const;
+
+export type CustomerFeaturesRegion =
+  (typeof CustomerFeaturesRegion)[keyof typeof CustomerFeaturesRegion];
+
+export const CustomerFeaturesRegion = {
+  moscow: "moscow",
+  spb: "spb",
+  novosibirsk: "novosibirsk",
+  ekaterinburg: "ekaterinburg",
+  other: "other",
+} as const;
+
+export type CustomerFeaturesPreferredCategory =
+  (typeof CustomerFeaturesPreferredCategory)[keyof typeof CustomerFeaturesPreferredCategory];
+
+export const CustomerFeaturesPreferredCategory = {
+  electronics: "electronics",
+  clothing: "clothing",
+  food: "food",
+  home: "home",
+  sports: "sports",
+  beauty: "beauty",
+} as const;
+
+export type CustomerFeaturesDeviceType =
+  (typeof CustomerFeaturesDeviceType)[keyof typeof CustomerFeaturesDeviceType];
+
+export const CustomerFeaturesDeviceType = {
+  mobile: "mobile",
+  desktop: "desktop",
+  tablet: "tablet",
+} as const;
+
+export type CustomerFeaturesPaymentMethod =
+  (typeof CustomerFeaturesPaymentMethod)[keyof typeof CustomerFeaturesPaymentMethod];
+
+export const CustomerFeaturesPaymentMethod = {
+  card: "card",
+  sbp: "sbp",
+  wallet: "wallet",
+  cash_on_delivery: "cash_on_delivery",
+} as const;
+
+export type CustomerFeaturesSubscriptionTier =
+  (typeof CustomerFeaturesSubscriptionTier)[keyof typeof CustomerFeaturesSubscriptionTier];
+
+export const CustomerFeaturesSubscriptionTier = {
+  free: "free",
+  standard: "standard",
+  premium: "premium",
+} as const;
+
+export interface CustomerFeatures {
+  /**
+   * @minimum 18
+   * @maximum 100
+   */
+  age: number;
+  gender: CustomerFeaturesGender;
+  region: CustomerFeaturesRegion;
+  preferred_category: CustomerFeaturesPreferredCategory;
+  device_type: CustomerFeaturesDeviceType;
+  payment_method: CustomerFeaturesPaymentMethod;
+  subscription_tier: CustomerFeaturesSubscriptionTier;
+  /** @minimum 1 */
+  days_since_registration: number;
+  /** @minimum 0 */
+  total_orders: number;
+  /** @minimum 0 */
+  total_spent: number;
+  /** @minimum 0 */
+  avg_order_value: number;
+  /** @minimum 1 */
+  last_order_days_ago: number;
+  /**
+   * @minimum 1
+   * @maximum 6
+   */
+  num_categories_bought: number;
+  /** @minimum 0 */
+  num_returns: number;
+  /** @minimum 0 */
+  support_tickets: number;
+  /**
+   * @minimum 0
+   * @maximum 1
+   */
+  discount_usage_rate: number;
+  /** @minimum 0 */
+  session_count_30d: number;
+  /** @minimum 0 */
+  page_views_30d: number;
+}
+
+export type PredictionResultRiskLevel =
+  (typeof PredictionResultRiskLevel)[keyof typeof PredictionResultRiskLevel];
+
+export const PredictionResultRiskLevel = {
+  low: "low",
+  medium: "medium",
+  high: "high",
+} as const;
+
+export interface PredictionResult {
+  churn_probability: number;
+  churn_prediction: boolean;
+  risk_level: PredictionResultRiskLevel;
+  threshold_used: number;
+}
+
+export interface BatchPredictionRequest {
+  customers: CustomerFeatures[];
+}
+
+export interface BatchPredictionResult {
+  predictions: PredictionResult[];
+  total_customers: number;
+  predicted_churners: number;
+  churn_rate: number;
 }

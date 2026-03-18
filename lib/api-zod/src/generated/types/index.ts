@@ -6,4 +6,16 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./batchPredictionRequest";
+export * from "./batchPredictionResult";
+export * from "./customerFeatures";
+export * from "./customerFeaturesDeviceType";
+export * from "./customerFeaturesGender";
+export * from "./customerFeaturesPaymentMethod";
+export * from "./customerFeaturesPreferredCategory";
+export * from "./customerFeaturesRegion";
+export * from "./customerFeaturesSubscriptionTier";
 export * from "./healthStatus";
+export * from "./modelInfo";
+export * from "./predictionResult";
+export * from "./predictionResultRiskLevel";

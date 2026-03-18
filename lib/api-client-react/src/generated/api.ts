@@ -5,18 +5,28 @@
  * API specification
  * OpenAPI spec version: 0.1.0
  */
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  MutationFunction,
   QueryFunction,
   QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  BatchPredictionRequest,
+  BatchPredictionResult,
+  CustomerFeatures,
+  HealthStatus,
+  ModelInfo,
+  PredictionResult,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
-import type { ErrorType } from "../custom-fetch";
+import type { ErrorType, BodyType } from "../custom-fetch";
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -99,3 +109,325 @@ export function useHealthCheck<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * @summary Python API health check
+ */
+export const getChurnHealthUrl = () => {
+  return `/api/churn/health`;
+};
+
+export const churnHealth = async (
+  options?: RequestInit,
+): Promise<HealthStatus> => {
+  return customFetch<HealthStatus>(getChurnHealthUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getChurnHealthQueryKey = () => {
+  return [`/api/churn/health`] as const;
+};
+
+export const getChurnHealthQueryOptions = <
+  TData = Awaited<ReturnType<typeof churnHealth>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof churnHealth>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getChurnHealthQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof churnHealth>>> = ({
+    signal,
+  }) => churnHealth({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof churnHealth>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ChurnHealthQueryResult = NonNullable<
+  Awaited<ReturnType<typeof churnHealth>>
+>;
+export type ChurnHealthQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Python API health check
+ */
+
+export function useChurnHealth<
+  TData = Awaited<ReturnType<typeof churnHealth>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof churnHealth>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getChurnHealthQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Model information
+ */
+export const getChurnModelInfoUrl = () => {
+  return `/api/churn/model/info`;
+};
+
+export const churnModelInfo = async (
+  options?: RequestInit,
+): Promise<ModelInfo> => {
+  return customFetch<ModelInfo>(getChurnModelInfoUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getChurnModelInfoQueryKey = () => {
+  return [`/api/churn/model/info`] as const;
+};
+
+export const getChurnModelInfoQueryOptions = <
+  TData = Awaited<ReturnType<typeof churnModelInfo>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof churnModelInfo>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getChurnModelInfoQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof churnModelInfo>>> = ({
+    signal,
+  }) => churnModelInfo({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof churnModelInfo>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ChurnModelInfoQueryResult = NonNullable<
+  Awaited<ReturnType<typeof churnModelInfo>>
+>;
+export type ChurnModelInfoQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Model information
+ */
+
+export function useChurnModelInfo<
+  TData = Awaited<ReturnType<typeof churnModelInfo>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof churnModelInfo>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getChurnModelInfoQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Predict churn for a single customer
+ */
+export const getChurnPredictUrl = () => {
+  return `/api/churn/predict`;
+};
+
+export const churnPredict = async (
+  customerFeatures: CustomerFeatures,
+  options?: RequestInit,
+): Promise<PredictionResult> => {
+  return customFetch<PredictionResult>(getChurnPredictUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(customerFeatures),
+  });
+};
+
+export const getChurnPredictMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof churnPredict>>,
+    TError,
+    { data: BodyType<CustomerFeatures> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof churnPredict>>,
+  TError,
+  { data: BodyType<CustomerFeatures> },
+  TContext
+> => {
+  const mutationKey = ["churnPredict"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof churnPredict>>,
+    { data: BodyType<CustomerFeatures> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return churnPredict(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ChurnPredictMutationResult = NonNullable<
+  Awaited<ReturnType<typeof churnPredict>>
+>;
+export type ChurnPredictMutationBody = BodyType<CustomerFeatures>;
+export type ChurnPredictMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Predict churn for a single customer
+ */
+export const useChurnPredict = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof churnPredict>>,
+    TError,
+    { data: BodyType<CustomerFeatures> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof churnPredict>>,
+  TError,
+  { data: BodyType<CustomerFeatures> },
+  TContext
+> => {
+  return useMutation(getChurnPredictMutationOptions(options));
+};
+
+/**
+ * @summary Batch churn prediction
+ */
+export const getChurnPredictBatchUrl = () => {
+  return `/api/churn/predict/batch`;
+};
+
+export const churnPredictBatch = async (
+  batchPredictionRequest: BatchPredictionRequest,
+  options?: RequestInit,
+): Promise<BatchPredictionResult> => {
+  return customFetch<BatchPredictionResult>(getChurnPredictBatchUrl(), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(batchPredictionRequest),
+  });
+};
+
+export const getChurnPredictBatchMutationOptions = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof churnPredictBatch>>,
+    TError,
+    { data: BodyType<BatchPredictionRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof churnPredictBatch>>,
+  TError,
+  { data: BodyType<BatchPredictionRequest> },
+  TContext
+> => {
+  const mutationKey = ["churnPredictBatch"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof churnPredictBatch>>,
+    { data: BodyType<BatchPredictionRequest> }
+  > = (props) => {
+    const { data } = props ?? {};
+
+    return churnPredictBatch(data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type ChurnPredictBatchMutationResult = NonNullable<
+  Awaited<ReturnType<typeof churnPredictBatch>>
+>;
+export type ChurnPredictBatchMutationBody = BodyType<BatchPredictionRequest>;
+export type ChurnPredictBatchMutationError = ErrorType<unknown>;
+
+/**
+ * @summary Batch churn prediction
+ */
+export const useChurnPredictBatch = <
+  TError = ErrorType<unknown>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof churnPredictBatch>>,
+    TError,
+    { data: BodyType<BatchPredictionRequest> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof churnPredictBatch>>,
+  TError,
+  { data: BodyType<BatchPredictionRequest> },
+  TContext
+> => {
+  return useMutation(getChurnPredictBatchMutationOptions(options));
+};

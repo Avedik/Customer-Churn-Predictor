@@ -8,4 +8,6 @@
 
 export interface HealthStatus {
   status: string;
+  model_loaded?: boolean;
+  message?: string;
 }

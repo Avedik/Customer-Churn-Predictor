@@ -1,0 +1,12 @@
+packages:
+  "framer-motion": "For smooth transitions and page animations"
+  "lucide-react": "For beautiful crisp icons"
+  "clsx": "For conditional tailwind class merging"
+  "tailwind-merge": "For conflict-free tailwind utility merging"
+
+images: []
+
+notes:
+  - "The app integrates with generated React Query hooks from @workspace/api-client-react"
+  - "The theme relies on a custom dark navy and cyan palette to simulate a high-end data science dashboard"
+  - "All form states are tightly controlled and map precisely to the OpenAPI CustomerFeatures schema"

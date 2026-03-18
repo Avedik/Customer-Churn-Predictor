@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: churn
+    description: Churn prediction operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,71 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /churn/health:
+    get:
+      operationId: churnHealth
+      tags: [churn]
+      summary: Python API health check
+      responses:
+        "200":
+          description: Python API status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /churn/model/info:
+    get:
+      operationId: churnModelInfo
+      tags: [churn]
+      summary: Model information
+      responses:
+        "200":
+          description: Model details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelInfo"
+
+  /churn/predict:
+    post:
+      operationId: churnPredict
+      tags: [churn]
+      summary: Predict churn for a single customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerFeatures"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionResult"
+
+  /churn/predict/batch:
+    post:
+      operationId: churnPredictBatch
+      tags: [churn]
+      summary: Batch churn prediction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchPredictionRequest"
+      responses:
+        "200":
+          description: Batch prediction results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchPredictionResult"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +98,160 @@ components:
       properties:
         status:
           type: string
+        model_loaded:
+          type: boolean
+        message:
+          type: string
       required:
         - status
 
+    ModelInfo:
+      type: object
+      properties:
+        model_type:
+          type: string
+        model_path:
+          type: string
+        features_count:
+          type: integer
+        numerical_features:
+          type: array
+          items:
+            type: string
+        categorical_features:
+          type: array
+          items:
+            type: string
+        status:
+          type: string
+      required:
+        - model_type
+        - features_count
+        - status
+
+    CustomerFeatures:
+      type: object
+      required:
+        - age
+        - gender
+        - region
+        - preferred_category
+        - device_type
+        - payment_method
+        - subscription_tier
+        - days_since_registration
+        - total_orders
+        - total_spent
+        - avg_order_value
+        - last_order_days_ago
+        - num_categories_bought
+        - num_returns
+        - support_tickets
+        - discount_usage_rate
+        - session_count_30d
+        - page_views_30d
+      properties:
+        age:
+          type: number
+          minimum: 18
+          maximum: 100
+        gender:
+          type: string
+          enum: [male, female, other]
+        region:
+          type: string
+          enum: [moscow, spb, novosibirsk, ekaterinburg, other]
+        preferred_category:
+          type: string
+          enum: [electronics, clothing, food, home, sports, beauty]
+        device_type:
+          type: string
+          enum: [mobile, desktop, tablet]
+        payment_method:
+          type: string
+          enum: [card, sbp, wallet, cash_on_delivery]
+        subscription_tier:
+          type: string
+          enum: [free, standard, premium]
+        days_since_registration:
+          type: number
+          minimum: 1
+        total_orders:
+          type: number
+          minimum: 0
+        total_spent:
+          type: number
+          minimum: 0
+        avg_order_value:
+          type: number
+          minimum: 0
+        last_order_days_ago:
+          type: number
+          minimum: 1
+        num_categories_bought:
+          type: number
+          minimum: 1
+          maximum: 6
+        num_returns:
+          type: number
+          minimum: 0
+        support_tickets:
+          type: number
+          minimum: 0
+        discount_usage_rate:
+          type: number
+          minimum: 0
+          maximum: 1
+        session_count_30d:
+          type: number
+          minimum: 0
+        page_views_30d:
+          type: number
+          minimum: 0
+
+    PredictionResult:
+      type: object
+      properties:
+        churn_probability:
+          type: number
+        churn_prediction:
+          type: boolean
+        risk_level:
+          type: string
+          enum: [low, medium, high]
+        threshold_used:
+          type: number
+      required:
+        - churn_probability
+        - churn_prediction
+        - risk_level
+        - threshold_used
+
+    BatchPredictionRequest:
+      type: object
+      properties:
+        customers:
+          type: array
+          items:
+            $ref: "#/components/schemas/CustomerFeatures"
+      required:
+        - customers
+
+    BatchPredictionResult:
+      type: object
+      properties:
+        predictions:
+          type: array
+          items:
+            $ref: "#/components/schemas/PredictionResult"
+        total_customers:
+          type: integer
+        predicted_churners:
+          type: integer
+        churn_rate:
+          type: number
+      required:
+        - predictions
+        - total_customers
+        - predicted_churners
+        - churn_rate

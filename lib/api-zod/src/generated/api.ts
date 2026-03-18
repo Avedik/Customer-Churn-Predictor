@@ -13,4 +13,193 @@ import * as zod from "zod";
  */
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
+  model_loaded: zod.boolean().optional(),
+  message: zod.string().optional(),
+});
+
+/**
+ * @summary Python API health check
+ */
+export const ChurnHealthResponse = zod.object({
+  status: zod.string(),
+  model_loaded: zod.boolean().optional(),
+  message: zod.string().optional(),
+});
+
+/**
+ * @summary Model information
+ */
+export const ChurnModelInfoResponse = zod.object({
+  model_type: zod.string(),
+  model_path: zod.string().optional(),
+  features_count: zod.number(),
+  numerical_features: zod.array(zod.string()).optional(),
+  categorical_features: zod.array(zod.string()).optional(),
+  status: zod.string(),
+});
+
+/**
+ * @summary Predict churn for a single customer
+ */
+export const churnPredictBodyAgeMin = 18;
+export const churnPredictBodyAgeMax = 100;
+
+export const churnPredictBodyTotalOrdersMin = 0;
+
+export const churnPredictBodyTotalSpentMin = 0;
+
+export const churnPredictBodyAvgOrderValueMin = 0;
+
+export const churnPredictBodyNumCategoriesBoughtMax = 6;
+
+export const churnPredictBodyNumReturnsMin = 0;
+
+export const churnPredictBodySupportTicketsMin = 0;
+
+export const churnPredictBodyDiscountUsageRateMin = 0;
+export const churnPredictBodyDiscountUsageRateMax = 1;
+
+export const churnPredictBodySessionCount30dMin = 0;
+
+export const churnPredictBodyPageViews30dMin = 0;
+
+export const ChurnPredictBody = zod.object({
+  age: zod.number().min(churnPredictBodyAgeMin).max(churnPredictBodyAgeMax),
+  gender: zod.enum(["male", "female", "other"]),
+  region: zod.enum(["moscow", "spb", "novosibirsk", "ekaterinburg", "other"]),
+  preferred_category: zod.enum([
+    "electronics",
+    "clothing",
+    "food",
+    "home",
+    "sports",
+    "beauty",
+  ]),
+  device_type: zod.enum(["mobile", "desktop", "tablet"]),
+  payment_method: zod.enum(["card", "sbp", "wallet", "cash_on_delivery"]),
+  subscription_tier: zod.enum(["free", "standard", "premium"]),
+  days_since_registration: zod.number().min(1),
+  total_orders: zod.number().min(churnPredictBodyTotalOrdersMin),
+  total_spent: zod.number().min(churnPredictBodyTotalSpentMin),
+  avg_order_value: zod.number().min(churnPredictBodyAvgOrderValueMin),
+  last_order_days_ago: zod.number().min(1),
+  num_categories_bought: zod
+    .number()
+    .min(1)
+    .max(churnPredictBodyNumCategoriesBoughtMax),
+  num_returns: zod.number().min(churnPredictBodyNumReturnsMin),
+  support_tickets: zod.number().min(churnPredictBodySupportTicketsMin),
+  discount_usage_rate: zod
+    .number()
+    .min(churnPredictBodyDiscountUsageRateMin)
+    .max(churnPredictBodyDiscountUsageRateMax),
+  session_count_30d: zod.number().min(churnPredictBodySessionCount30dMin),
+  page_views_30d: zod.number().min(churnPredictBodyPageViews30dMin),
+});
+
+export const ChurnPredictResponse = zod.object({
+  churn_probability: zod.number(),
+  churn_prediction: zod.boolean(),
+  risk_level: zod.enum(["low", "medium", "high"]),
+  threshold_used: zod.number(),
+});
+
+/**
+ * @summary Batch churn prediction
+ */
+export const churnPredictBatchBodyCustomersItemAgeMin = 18;
+export const churnPredictBatchBodyCustomersItemAgeMax = 100;
+
+export const churnPredictBatchBodyCustomersItemTotalOrdersMin = 0;
+
+export const churnPredictBatchBodyCustomersItemTotalSpentMin = 0;
+
+export const churnPredictBatchBodyCustomersItemAvgOrderValueMin = 0;
+
+export const churnPredictBatchBodyCustomersItemNumCategoriesBoughtMax = 6;
+
+export const churnPredictBatchBodyCustomersItemNumReturnsMin = 0;
+
+export const churnPredictBatchBodyCustomersItemSupportTicketsMin = 0;
+
+export const churnPredictBatchBodyCustomersItemDiscountUsageRateMin = 0;
+export const churnPredictBatchBodyCustomersItemDiscountUsageRateMax = 1;
+
+export const churnPredictBatchBodyCustomersItemSessionCount30dMin = 0;
+
+export const churnPredictBatchBodyCustomersItemPageViews30dMin = 0;
+
+export const ChurnPredictBatchBody = zod.object({
+  customers: zod.array(
+    zod.object({
+      age: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemAgeMin)
+        .max(churnPredictBatchBodyCustomersItemAgeMax),
+      gender: zod.enum(["male", "female", "other"]),
+      region: zod.enum([
+        "moscow",
+        "spb",
+        "novosibirsk",
+        "ekaterinburg",
+        "other",
+      ]),
+      preferred_category: zod.enum([
+        "electronics",
+        "clothing",
+        "food",
+        "home",
+        "sports",
+        "beauty",
+      ]),
+      device_type: zod.enum(["mobile", "desktop", "tablet"]),
+      payment_method: zod.enum(["card", "sbp", "wallet", "cash_on_delivery"]),
+      subscription_tier: zod.enum(["free", "standard", "premium"]),
+      days_since_registration: zod.number().min(1),
+      total_orders: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemTotalOrdersMin),
+      total_spent: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemTotalSpentMin),
+      avg_order_value: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemAvgOrderValueMin),
+      last_order_days_ago: zod.number().min(1),
+      num_categories_bought: zod
+        .number()
+        .min(1)
+        .max(churnPredictBatchBodyCustomersItemNumCategoriesBoughtMax),
+      num_returns: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemNumReturnsMin),
+      support_tickets: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemSupportTicketsMin),
+      discount_usage_rate: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemDiscountUsageRateMin)
+        .max(churnPredictBatchBodyCustomersItemDiscountUsageRateMax),
+      session_count_30d: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemSessionCount30dMin),
+      page_views_30d: zod
+        .number()
+        .min(churnPredictBatchBodyCustomersItemPageViews30dMin),
+    }),
+  ),
+});
+
+export const ChurnPredictBatchResponse = zod.object({
+  predictions: zod.array(
+    zod.object({
+      churn_probability: zod.number(),
+      churn_prediction: zod.boolean(),
+      risk_level: zod.enum(["low", "medium", "high"]),
+      threshold_used: zod.number(),
+    }),
+  ),
+  total_customers: zod.number(),
+  predicted_churners: zod.number(),
+  churn_rate: zod.number(),
 });
