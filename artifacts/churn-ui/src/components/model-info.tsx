@@ -35,32 +35,32 @@ export function ModelInfoPanel() {
             <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
               <Server className="w-5 h-5" />
             </div>
-            <CardTitle className="text-lg">Model Telemetry</CardTitle>
+            <CardTitle className="text-lg">Параметры модели</CardTitle>
           </div>
         </CardHeader>
         <CardContent className="pt-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <InfoMetric
               icon={<Cpu />}
-              label="Model Architecture"
+              label="Архитектура"
               value={data.model_type}
               delay={0.1}
             />
             <InfoMetric
               icon={<Database />}
-              label="Total Features"
+              label="Всего признаков"
               value={data.features_count.toString()}
               delay={0.2}
             />
             <InfoMetric
               icon={<Hash />}
-              label="Numerical Fields"
+              label="Числовые признаки"
               value={data.numerical_features?.length.toString() || "0"}
               delay={0.3}
             />
             <InfoMetric
               icon={<Tag />}
-              label="Categorical Fields"
+              label="Категориальные признаки"
               value={data.categorical_features?.length.toString() || "0"}
               delay={0.4}
             />
@@ -70,7 +70,7 @@ export function ModelInfoPanel() {
             <div className="flex flex-col gap-4">
               <div>
                 <h4 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
-                  <Tag className="w-4 h-4" /> Categorical Features Expected
+                  <Tag className="w-4 h-4" /> Категориальные признаки модели
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {data.categorical_features?.map((feat) => (
