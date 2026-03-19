@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "-YYX4_4eUxqj4nw8Lzlk2"
+uri = "file://churn_prediction/logs/shap_summary.png"
+type = "image"
+title = "SHAP Summary — важность признаков CatBoost"
