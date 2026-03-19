@@ -6,3 +6,9 @@ id = "-YYX4_4eUxqj4nw8Lzlk2"
 uri = "file://churn_prediction/logs/shap_summary.png"
 type = "image"
 title = "SHAP Summary — важность признаков CatBoost"
+
+[[outputs]]
+id = "lavKYmuINSV-MaIzvWQh4"
+uri = "file://churn_prediction/README.md"
+type = "text"
+title = "README.md — Прогнозирование оттока E-commerce"
