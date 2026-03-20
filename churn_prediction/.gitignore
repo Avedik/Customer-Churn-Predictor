@@ -9,7 +9,7 @@ env/
 
 data/raw/
 data/processed/
-models/
+
 logs/
 
 *.png
@@ -17,7 +17,3 @@ logs/
 
 .ipynb_checkpoints/
 *.ipynb
-
-*.cbm
-*.pkl
-*.joblib
