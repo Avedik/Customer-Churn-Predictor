@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "NODE_ENV=development tsx ./src/index.ts",
-    "build": "tsx ./build.ts && python3 -m pip install -r ../../churn_prediction/requirements-prod.txt --quiet 2>&1 | tail -5 || true",
+    "build": "tsx ./build.ts && (uv pip install --system -r ../../churn_prediction/requirements-prod.txt 2>&1 | tail -3 || python3 -m pip install -r ../../churn_prediction/requirements-prod.txt --quiet 2>&1 | tail -3 || true)",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

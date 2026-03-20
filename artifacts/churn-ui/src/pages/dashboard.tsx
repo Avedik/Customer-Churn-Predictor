@@ -29,7 +29,16 @@ const defaultFeatures: CustomerFeatures = {
 };
 
 export default function Dashboard() {
-  const { data: healthData, isLoading: healthLoading } = useChurnHealth();
+  const { data: healthData, isLoading: healthLoading, isError: healthError } = useChurnHealth({
+    query: {
+      refetchInterval: (query) => {
+        const loaded = query.state.data?.model_loaded;
+        return loaded ? false : 8000;
+      },
+      retry: 20,
+      retryDelay: 5000,
+    },
+  });
   const predictMutation = useChurnPredict();
   const [formData, setFormData] = useState<CustomerFeatures>(defaultFeatures);
   const [prediction, setPrediction] = useState<PredictionResult | null>(null);
@@ -75,6 +84,7 @@ export default function Dashboard() {
   };
 
   const isModelReady = healthData?.model_loaded === true;
+  const isWarmingUp = (healthLoading || healthError || !isModelReady) && !isModelReady;
 
   return (
     <div className="min-h-screen pb-20">
@@ -92,25 +102,25 @@ export default function Dashboard() {
           </div>
           
           <div className="flex items-center gap-4">
-            {!healthLoading && (
-              <div className={`px-4 py-1.5 rounded-full text-sm font-medium border flex items-center gap-2 ${
-                isModelReady ? 'bg-success/10 text-success border-success/20' : 'bg-warning/10 text-warning border-warning/20'
-              }`}>
-                <div className={`w-2 h-2 rounded-full ${isModelReady ? 'bg-success animate-pulse' : 'bg-warning'}`} />
-                {isModelReady ? 'Модель активна' : 'Модель недоступна'}
-              </div>
-            )}
+            <div className={`px-4 py-1.5 rounded-full text-sm font-medium border flex items-center gap-2 ${
+              isModelReady
+                ? 'bg-success/10 text-success border-success/20'
+                : 'bg-warning/10 text-warning border-warning/20'
+            }`}>
+              <div className={`w-2 h-2 rounded-full animate-pulse ${isModelReady ? 'bg-success' : 'bg-warning'}`} />
+              {isModelReady ? 'Модель активна' : 'Прогрев сервера...'}
+            </div>
           </div>
         </div>
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        {!isModelReady && !healthLoading && (
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8 p-4 rounded-xl bg-destructive/10 border border-destructive/20 flex items-start gap-3 text-destructive">
-            <ShieldAlert className="w-5 h-5 shrink-0 mt-0.5" />
+        {isWarmingUp && (
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8 p-4 rounded-xl bg-warning/10 border border-warning/20 flex items-start gap-3 text-warning">
+            <div className="w-5 h-5 shrink-0 mt-0.5 rounded-full border-2 border-warning border-t-transparent animate-spin" />
             <div>
-              <h3 className="font-semibold">Модель прогнозирования недоступна</h3>
-              <p className="text-sm mt-1 opacity-90">Модель CatBoost не загружена. Убедитесь, что пайплайн обучения завершился успешно.</p>
+              <h3 className="font-semibold">Сервер запускается</h3>
+              <p className="text-sm mt-1 opacity-90">Идёт загрузка модели CatBoost. Это занимает около 3–5 минут при первом запуске. Страница обновится автоматически.</p>
             </div>
           </motion.div>
         )}
